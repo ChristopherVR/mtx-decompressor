@@ -1,6 +1,6 @@
 # Getting started
 
-mtx-decompressor decompresses **MicroType Express (MTX)** font data found inside **EOT** (Embedded OpenType) containers and returns a standard **TrueType (.ttf)** font.
+mtx-decompressor decompresses **MicroType Express (MTX)** font data found inside **EOT** (Embedded OpenType) containers and returns a **TrueType (.ttf)** or **OpenType/CFF (.otf)** font, depending on the outlines.
 
 MTX is a font compression format developed by Monotype. EOT files that use it are common in older web pages and in Microsoft Office documents.
 

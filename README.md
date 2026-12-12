@@ -4,21 +4,17 @@
 [![CI](https://github.com/ChristopherVR/mtx-decompressor/actions/workflows/ci.yml/badge.svg)](https://github.com/ChristopherVR/mtx-decompressor/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/mtx-decompressor.svg)](LICENSE)
 
-A zero-dependency TypeScript library that decompresses **MicroType Express (MTX)** compressed font data found inside **EOT** (Embedded OpenType) containers, producing standard **TrueType (.ttf)** font binaries.
+**mtx-decompressor** extracts **TrueType (`.ttf`)** and **OpenType/CFF (`.otf`)** fonts from Embedded OpenType (`.eot`) files, including those compressed with MicroType Express (MTX). It runs in browsers and Node.js with no runtime dependencies.
 
-MTX is a font compression format developed by Monotype, used inside EOT containers commonly found in older web pages and embedded in Microsoft Office documents. This library parses the EOT container, extracts the compressed data, and reconstructs a standard `.ttf` file usable with standard font APIs (e.g. the `FontFace` API). It has no dependencies and works in both the browser and Node.js.
+[Live demo](https://christophervr.github.io/mtx-decompressor/#live-demo) · [Getting started](https://christophervr.github.io/mtx-decompressor/getting-started) · [API reference](https://christophervr.github.io/mtx-decompressor/api) · [npm](https://www.npmjs.com/package/mtx-decompressor)
 
-A font whose outlines are a `CFF ` or `CFF2` table (a `.otf`) is rebuilt with the `OTTO` sfnt signature rather than the TrueType one, so strict rasterisers such as Apple's CoreText (Safari) accept it.
-
-<samp>**[▶️ Live demo](https://christophervr.github.io/mtx-decompressor/)** · **[📦 npm](https://www.npmjs.com/package/mtx-decompressor)**</samp>
-
----
+[![MTX Decompressor homepage with an illustrated lowercase a and the EOT file drop area](https://raw.githubusercontent.com/ChristopherVR/mtx-decompressor/main/.github/assets/mtx-demo.png)](https://christophervr.github.io/mtx-decompressor/)
 
 ## Demo
 
-Try it right in your browser — drop in an `.eot` file, download the extracted `.ttf`, and preview text rendered in the decompressed font:
+Drop an `.eot` file into the [live demo](https://christophervr.github.io/mtx-decompressor/#live-demo) or choose one from your device. Try your own preview text, open **Font details** to see the glyph count and compression settings, then download the extracted `.ttf` or `.otf`. **Your file stays in your browser.**
 
-**https://christophervr.github.io/mtx-decompressor/**
+On the [homepage](https://christophervr.github.io/mtx-decompressor/), select the layered **a** to compress and expand it. The animation respects your device’s reduced motion setting.
 
 ## Install
 
@@ -28,18 +24,19 @@ npm install mtx-decompressor
 
 ## Quick start
 
-The simplest path takes a whole `.eot` file and hands back a `.ttf`:
+Pass the bytes of an entire `.eot` file to `eotToTtf`. The result is a `Uint8Array` you can load with `FontFace` or save to disk.
 
 ```typescript
 import { eotToTtf } from 'mtx-decompressor';
 
-const eotBytes: Uint8Array = /* the raw bytes of a .eot file */;
-const ttfBytes = eotToTtf(eotBytes);
-// => Uint8Array containing a valid sfnt font (TrueType, or OpenType/CFF)
+// In a browser, file is the .eot File selected by the user.
+const eotBytes = new Uint8Array(await file.arrayBuffer());
+const fontBytes = eotToTtf(eotBytes);
 ```
 
 `eotToTtf` parses the EOT header, locates the embedded font data, and applies
-the container's own compression/encryption flags for you.
+the container's compression and encryption flags. For fonts with `CFF ` or `CFF2`
+outlines, it preserves the `OTTO` signature that rasterisers such as Apple's CoreText expect.
 
 If you already have the MTX blob (or want the metadata), the lower-level API is
 still available:

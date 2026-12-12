@@ -2,14 +2,18 @@ import { defineConfig } from 'vitepress';
 
 export default defineConfig({
 	title: 'mtx-decompressor',
-	description: 'Extract TrueType fonts from MicroType Express (MTX) compressed EOT files in the browser and Node.js.',
+	description:
+		'Extract TrueType and OpenType fonts from MicroType Express (MTX) compressed EOT files in the browser and Node.js.',
 	base: '/mtx-decompressor/',
 	cleanUrls: true,
+	markdown: { theme: { light: 'github-light-high-contrast', dark: 'github-dark' } },
+	head: [['link', { rel: 'icon', href: '/mtx-decompressor/mark.svg' }]],
 	themeConfig: {
+		logo: '/mark.svg',
 		nav: [
 			{ text: 'Guide', link: '/getting-started' },
 			{ text: 'API', link: '/api' },
-			{ text: 'Demo', link: '/#live-demo' },
+			{ text: 'Live demo', link: '/#live-demo' },
 			{
 				text: 'Releases',
 				link: 'https://github.com/ChristopherVR/mtx-decompressor/releases',
